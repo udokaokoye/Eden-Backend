@@ -1,0 +1,5 @@
+vendor/
+.env
+storage/rate_limits/*
+!storage/rate_limits/.gitkeep
+jwks_cache.json

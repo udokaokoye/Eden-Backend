@@ -1,0 +1,22 @@
+{
+    "name": "levi/eden-backend",
+    "description": "Eden couples app \u2014 PHP API backend",
+    "type": "project",
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    },
+    "require": {
+        "php": ">=8.1",
+        "firebase/php-jwt": "^6.0"
+    },
+    "config": {
+        "audit": {
+            "block-insecure": false
+        },
+        "allow-plugins": {
+            "php-http/discovery": true
+        }
+    }
+}
