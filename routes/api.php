@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Response;
 use App\Middleware\CorsMiddleware;
 use App\Middleware\RateLimitMiddleware;
+use App\Controller\UserController;
 // use App\Middleware\AuthMiddleware;
 
 $router->group('', function ($router) {
@@ -14,6 +15,8 @@ $router->group('', function ($router) {
         $router->get('/health', function ($request) {
             Response::success(['status' => 'ok']);
         });
+
+        $router->get('/auth/check-email', [UserController::class, 'checkProfile']);
     });
 
     // Protected routes
