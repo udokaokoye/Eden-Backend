@@ -31,4 +31,13 @@ class UserController
         ]);
     }
 
+        public function testToken(Request $request): void
+    {
+        $supabaseId = $request->getUser()['sub'];
+
+        Response::success([
+            'supabaseId' => $supabaseId,
+        ]);
+    }
+
 }

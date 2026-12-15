@@ -6,7 +6,7 @@ use App\Response;
 use App\Middleware\CorsMiddleware;
 use App\Middleware\RateLimitMiddleware;
 use App\Controller\UserController;
-// use App\Middleware\AuthMiddleware;
+use App\Middleware\AuthMiddleware;
 
 $router->group('', function ($router) {
 
@@ -17,11 +17,12 @@ $router->group('', function ($router) {
         });
 
         $router->get('/auth/check-email', [UserController::class, 'checkProfile']);
+        
     });
 
     // Protected routes
-    // $router->group('/api/v1', function ($router) {
-    //     // Add authenticated routes here, handled by controllers in src/Controller.
-    // }, [AuthMiddleware::class]);
+    $router->group('/api/v1', function ($router) {
+        $router->get('/auth/test-token', [UserController::class, 'testToken']);
+    }, [AuthMiddleware::class]);
 
 }, [CorsMiddleware::class, RateLimitMiddleware::class]);
